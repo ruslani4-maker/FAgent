@@ -1,0 +1,31 @@
+from config.trading_config import DEFAULT_CONFIG as default_config
+from typing import Dict, Optional
+
+# Use default config but allow it to be overridden
+_config: Optional[Dict] = None
+
+
+def initialize_config():
+    """Initialize the configuration with default values."""
+    global _config
+    if _config is None:
+        _config = default_config.copy()
+
+
+def set_config(config: Dict):
+    """Update the configuration with custom values."""
+    global _config
+    if _config is None:
+        _config = default_config.copy()
+    _config.update(config)
+
+
+def get_config() -> Dict:
+    """Get the current configuration."""
+    if _config is None:
+        initialize_config()
+    return _config.copy()
+
+
+# Initialize with default config
+initialize_config()

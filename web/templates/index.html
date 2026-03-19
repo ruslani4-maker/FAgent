@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="智能金融分析平台 - 整合信贷审贷与股票交易分析">
+    <meta name="keywords" content="信贷审贷,风险评估,股票分析,多智能体,红蓝对抗,DeepSeek">
+    <meta name="theme-color" content="#2c5282">
+    <title>智能金融分析平台 | AI Financial Analysis Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-chart-line"></i>
+                <span>智能金融分析平台</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <div class="nav-item active" data-page="home">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </div>
+                <div class="nav-item" data-page="credit">
+                    <i class="fas fa-university"></i>
+                    <span>信贷审贷</span>
+                </div>
+                <div class="nav-item" data-page="stock">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>股票分析</span>
+                </div>
+                <div class="nav-item" data-page="history">
+                    <i class="fas fa-history"></i>
+                    <span>历史记录</span>
+                </div>
+                <div class="nav-item" data-page="research">
+                    <i class="fas fa-newspaper"></i>
+                    <span>研究资讯</span>
+                </div>
+                <div class="nav-item" data-page="graph">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>知识图谱</span>
+                </div>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 首页 -->
+            <div class="page active" id="page-home">
+                <div class="home-hero">
+                    <div class="hero-badge">
+                        <i class="fas fa-robot"></i>
+                        <span>多Agent协同 · 红蓝对抗 · 智能决策</span>
+                    </div>
+                    <h1 class="hero-title">智能金融分析平台</h1>
+                    <p class="hero-subtitle">
+                        整合信贷审贷与股票交易分析，基于多智能体协同与红蓝对抗机制，
+                        通过多维数据感知、双代理博弈辩论，生成深度、客观且具备可解释性的分析报告
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg" onclick="switchPage('credit')">
+                            <i class="fas fa-university"></i>
+                            信贷审贷分析
+                        </button>
+                        <button class="btn btn-secondary btn-lg" onclick="switchPage('stock')">
+                            <i class="fas fa-chart-bar"></i>
+                            股票交易分析
+                        </button>
+                    </div>
+                </div>
+
+                <div class="features-section">
+                    <div class="features-grid">
+                        <div class="feature-card" onclick="switchPage('credit')">
+                            <div class="feature-icon credit-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <h3 class="feature-title">信贷审贷系统</h3>
+                            <p class="feature-desc">多维度企业风险评估，红蓝对抗辩论机制，量化计算PD与LGD，生成专业审贷报告</p>
+                        </div>
+                        <div class="feature-card" onclick="switchPage('stock')">
+                            <div class="feature-icon stock-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 class="feature-title">股票交易分析</h3>
+                            <p class="feature-desc">多Agent市场分析，牛市熊市辩论引擎，风险评估与投资决策建议</p>
+                        </div>
+                        <div class="feature-card" onclick="switchPage('research')">
+                            <div class="feature-icon research-icon">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <h3 class="feature-title">研究资讯</h3>
+                            <p class="feature-desc">金融信贷行业最新动态与深度研究，政策解读与案例分析</p>
+                        </div>
+                        <div class="feature-card" onclick="switchPage('graph')">
+                            <div class="feature-icon graph-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h3 class="feature-title">知识图谱</h3>
+                            <p class="feature-desc">可视化展示企业关联关系、股权结构、供应链网络，识别潜在风险传导路径</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 信贷审贷页面 -->
+            <div class="page" id="page-credit">
+                <div class="page-header">
+                    <div class="page-breadcrumb">
+                        <a href="#" onclick="switchPage('home'); return false;">首页</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>信贷审贷</span>
+                    </div>
+                    <h1 class="page-title">信贷审贷分析</h1>
+                    <p class="page-subtitle">输入企业信息，启动智能风险分析引擎</p>
+                </div>
+
+                <div class="analysis-container">
+                    <div class="analysis-main">
+                        <!-- Agent动画区域 -->
+                        <div class="agent-animation-section" id="creditAgentAnimation" style="display: none;">
+                            <div class="agent-animation-header">
+                                <h3><i class="fas fa-robot"></i> 多Agent协同分析中</h3>
+                                <span class="animation-status" id="creditAnimationStatus">正在初始化...</span>
+                            </div>
+                            <div class="agent-animation-container">
+                                <div class="agent-flow">
+                                    <div class="agent-node" id="agent-collector">
+                                        <div class="agent-avatar"><i class="fas fa-database"></i></div>
+                                        <div class="agent-name">数据采集Agent</div>
+                                        <div class="agent-status"></div>
+                                    </div>
+                                    <div class="agent-arrow"><i class="fas fa-arrow-right"></i></div>
+                                    <div class="agent-node" id="agent-red">
+                                        <div class="agent-avatar red"><i class="fas fa-user-tie"></i></div>
+                                        <div class="agent-name">红方Agent</div>
+                                        <div class="agent-status"></div>
+                                    </div>
+                                    <div class="agent-vs">VS</div>
+                                    <div class="agent-node" id="agent-blue">
+                                        <div class="agent-avatar blue"><i class="fas fa-user-shield"></i></div>
+                                        <div class="agent-name">蓝方Agent</div>
+                                        <div class="agent-status"></div>
+                                    </div>
+                                    <div class="agent-arrow"><i class="fas fa-arrow-right"></i></div>
+                                    <div class="agent-node" id="agent-judge">
+                                        <div class="agent-avatar judge"><i class="fas fa-gavel"></i></div>
+                                        <div class="agent-name">裁判Agent</div>
+                                        <div class="agent-status"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 表单 -->
+                        <div class="card" id="creditFormCard">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-edit"></i>
+                                    企业信息录入
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="creditForm">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                企业名称 <span class="required">*</span>
+                                            </label>
+                                            <input type="text" class="form-input" id="enterprise_name" required placeholder="请输入企业全称">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                统一社会信用代码
+                                            </label>
+                                            <input type="text" class="form-input" id="enterprise_id" placeholder="选填，用于精确匹配">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                贷款金额（万元） <span class="required">*</span>
+                                            </label>
+                                            <input type="number" class="form-input" id="loan_amount" value="500" min="1" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                贷款期限（月） <span class="required">*</span>
+                                            </label>
+                                            <input type="number" class="form-input" id="loan_term" value="12" min="1" max="120" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">贷款用途</label>
+                                            <select class="form-select" id="loan_purpose">
+                                                <option value="流动资金周转">流动资金周转</option>
+                                                <option value="固定资产投资">固定资产投资</option>
+                                                <option value="技术改造">技术改造</option>
+                                                <option value="项目融资">项目融资</option>
+                                                <option value="贸易融资">贸易融资</option>
+                                                <option value="其他">其他</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">辩论轮次</label>
+                                            <select class="form-select" id="debate_rounds">
+                                                <option value="2">2轮</option>
+                                                <option value="3" selected>3轮</option>
+                                                <option value="4">4轮</option>
+                                                <option value="5">5轮</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group full-width">
+                                            <label class="form-label">担保方式</label>
+                                            <div class="radio-group" id="guaranteeGroup">
+                                                <label class="radio-item active">
+                                                    <input type="radio" name="guarantee_type" value="抵押" checked>
+                                                    <span class="radio-dot"></span>
+                                                    <span>抵押</span>
+                                                </label>
+                                                <label class="radio-item">
+                                                    <input type="radio" name="guarantee_type" value="质押">
+                                                    <span class="radio-dot"></span>
+                                                    <span>质押</span>
+                                                </label>
+                                                <label class="radio-item">
+                                                    <input type="radio" name="guarantee_type" value="保证">
+                                                    <span class="radio-dot"></span>
+                                                    <span>保证</span>
+                                                </label>
+                                                <label class="radio-item">
+                                                    <input type="radio" name="guarantee_type" value="信用">
+                                                    <span class="radio-dot"></span>
+                                                    <span>信用</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions-row">
+                                        <button type="submit" class="btn btn-primary btn-lg btn-submit">
+                                            <i class="fas fa-play"></i>
+                                            启动分析
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-lg" onclick="switchPage('home')">
+                                            <i class="fas fa-arrow-left"></i>
+                                            返回首页
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Agent动画区域 -->
+                        <div class="agent-animation-section" id="creditAgentAnimation" style="display: none;">
+                            <div class="agent-animation-header">
+                                <h3><i class="fas fa-robot"></i> 多Agent协同分析中</h3>
+                                <span class="animation-status" id="creditAnimationStatus">正在初始化...</span>
+                            </div>
+                            <div class="agent-animation-container">
+                                <div class="agent-flow">
+                                    <div class="agent-node" id="credit-agent-collector">
+                                        <div class="agent-avatar"><i class="fas fa-database"></i></div>
+                                        <div class="agent-name">数据采集</div>
+                                        <div class="agent-status"></div>
+                                    </div>
+                                    <div class="agent-arrow"><i class="fas fa-arrow-right"></i></div>
+                                    <div class="agent-node" id="credit-agent-red">
+                                        <div class="agent-avatar red"><i class="fas fa-user-tie"></i></div>
+                                        <div class="agent-name">红方Agent</div>
+                                        <div class="agent-status"></div>
+                                    </div>
+                                    <div class="agent-vs">VS</div>
+                                    <div class="agent-node" id="credit-agent-blue">
+                                        <div class="agent-avatar blue"><i class="fas fa-user-shield"></i></div>
+                                        <div class="agent-name">蓝方Agent</div>
+                                        <div class="agent-status"></div>
+                                    </div>
+                                    <div class="agent-arrow"><i class="fas fa-arrow-right"></i></div>
+                                    <div class="agent-node" id="credit-agent-judge">
+                                        <div class="agent-avatar judge"><i class="fas fa-gavel"></i></div>
+                                        <div class="agent-name">裁判Agent</div>
+                                        <div class="agent-status"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 右侧结果卡片 -->
+                            <div class="analysis-result-card" id="creditResultCard" style="display: none;">
+                                <div class="result-card-header">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>分析报告</span>
+                                </div>
+                                <div class="result-card-body">
+                                    <div class="result-card-title">平安银行</div>
+                                    <div class="result-card-meta">
+                                        <span class="result-card-date">2024-03-19</span>
+                                        <span class="result-card-amount">500万元</span>
+                                    </div>
+                                    <div class="result-card-metrics">
+                                        <div class="result-metric">
+                                            <span class="metric-label">PD</span>
+                                            <span class="metric-value" id="cardPdValue">1.25%</span>
+                                        </div>
+                                        <div class="result-metric">
+                                            <span class="metric-label">LGD</span>
+                                            <span class="metric-value" id="cardLgdValue">18.5%</span>
+                                        </div>
+                                    </div>
+                                    <div class="result-card-decision" id="cardDecision">
+                                        <span class="decision-badge approved">建议准入</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 结果区域 -->
+                        <div id="creditResultSection" style="display: none; margin-top: 24px;">
+                            <div class="result-header">
+                                <h2 class="result-title">分析结果</h2>
+                                <div class="result-actions">
+                                    <button type="button" class="btn btn-outline" onclick="downloadCreditReport()">
+                                        <i class="fas fa-download"></i>
+                                        下载报告
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" id="newCreditAnalysisBtn">
+                                        <i class="fas fa-redo"></i>
+                                        新建分析
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="result-body">
+                                <!-- 决策结果 -->
+                                <div class="decision-banner" id="decisionBanner">
+                                    <div class="decision-icon" id="decisionIcon">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="decision-text">
+                                        <h3 id="decisionText">建议准入</h3>
+                                        <p id="decisionDesc">综合风险评估通过，建议进入下一审批环节</p>
+                                    </div>
+                                </div>
+
+                                <!-- 风险指标 -->
+                                <div class="risk-metrics">
+                                    <div class="metric-card">
+                                        <div class="metric-header">
+                                            <span class="metric-label">违约概率 (PD)</span>
+                                            <i class="fas fa-chart-line metric-icon"></i>
+                                        </div>
+                                        <div class="metric-value" id="pdValue">0.00%</div>
+                                        <div class="metric-bar">
+                                            <div class="metric-bar-fill low" id="pdBar" style="width: 0%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="metric-card">
+                                        <div class="metric-header">
+                                            <span class="metric-label">违约损失率 (LGD)</span>
+                                            <i class="fas fa-percentage metric-icon"></i>
+                                        </div>
+                                        <div class="metric-value" id="lgdValue">0.00%</div>
+                                        <div class="metric-bar">
+                                            <div class="metric-bar-fill low" id="lgdBar" style="width: 0%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tab切换 -->
+                                <div class="tabs-container">
+                                    <div class="tabs-nav">
+                                        <button type="button" class="tab-btn active" data-tab="overview">概览</button>
+                                        <button type="button" class="tab-btn" data-tab="financial">财务分析</button>
+                                        <button type="button" class="tab-btn" data-tab="compliance">合规分析</button>
+                                        <button type="button" class="tab-btn" data-tab="debate">辩论记录</button>
+                                        <button type="button" class="tab-btn" data-tab="judge">裁判意见</button>
+                                        <button type="button" class="tab-btn" data-tab="report">完整报告</button>
+                                    </div>
+
+                                    <div class="tab-content active" id="tab-overview">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div id="enterpriseInfo" style="margin-bottom: 20px;"></div>
+                                                <div class="report-content" id="judgePreview"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="tab-content" id="tab-financial">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h3 class="card-title"><i class="fas fa-chart-bar"></i> 财务分析报告</h3>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="report-content" id="financialReport">暂无财务分析报告</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="tab-content" id="tab-compliance">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h3 class="card-title"><i class="fas fa-shield-alt"></i> 合规分析报告</h3>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="report-content" id="complianceReport">暂无合规分析报告</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="tab-content" id="tab-debate">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h3 class="card-title"><i class="fas fa-comments"></i> 红蓝对抗辩论记录</h3>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="report-content" id="debateTranscript">暂无辩论记录</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="tab-content" id="tab-judge">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h3 class="card-title"><i class="fas fa-gavel"></i> 裁判终审意见</h3>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="report-content" id="judgeOpinion">暂无裁判意见</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="tab-content" id="tab-report">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h3 class="card-title"><i class="fas fa-file-alt"></i> 完整分析报告</h3>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="report-content" id="fullReport">暂无完整报告</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- 股票分析页面 -->
+            <div class="page" id="page-stock">
+                <div class="page-header">
+                    <div class="page-breadcrumb">
+                        <a href="#" onclick="switchPage('home'); return false;">首页</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>股票分析</span>
+                    </div>
+                    <h1 class="page-title">股票交易分析</h1>
+                    <p class="page-subtitle">Multi-Agent Trading Framework - 多智能体协同的股票分析与交易决策系统</p>
+                </div>
+
+                <div class="analysis-container">
+                    <div class="analysis-main">
+                        <!-- 表单 -->
+                        <div class="card" id="stockFormCard">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-play-circle"></i>
+                                    开始新分析
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="stockForm">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label class="form-label">股票代码</label>
+                                            <input type="text" class="form-input" id="ticker" name="ticker" placeholder="例如: NVDA, AAPL" value="NVDA" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">交易日期</label>
+                                            <input type="date" class="form-input" id="trade_date" name="trade_date" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">LLM提供商</label>
+                                            <select class="form-select" id="llm_provider" name="llm_provider">
+                                                <option value="deepseek" selected>DeepSeek</option>
+                                                <option value="openai">OpenAI (GPT)</option>
+                                                <option value="google">Google (Gemini)</option>
+                                                <option value="anthropic">Anthropic (Claude)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">深度思考模型</label>
+                                            <select class="form-select" id="deep_think_llm" name="deep_think_llm">
+                                                <option value="deepseek-chat" selected>deepseek-chat</option>
+                                                <option value="deepseek-reasoner">deepseek-reasoner</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-grid" style="grid-template-columns: repeat(2, 1fr);">
+                                        <div class="form-group">
+                                            <label class="form-label">辩论轮次</label>
+                                            <input type="number" class="form-input" id="max_debate_rounds" name="max_debate_rounds" value="1" min="1" max="5">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">风险讨论轮次</label>
+                                            <input type="number" class="form-input" id="max_risk_discuss_rounds" name="max_risk_discuss_rounds" value="1" min="1" max="5">
+                                        </div>
+                                    </div>
+                                    <div class="form-actions-row">
+                                        <button type="submit" class="btn btn-primary btn-lg">
+                                            <i class="fas fa-rocket"></i>
+                                            开始分析
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-lg" onclick="switchPage('home')">
+                                            <i class="fas fa-arrow-left"></i>
+                                            返回首页
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Agent动画区域 -->
+                        <div class="agent-animation-section stock-animation" id="stockAgentAnimation" style="display: none;">
+                            <div class="agent-animation-header">
+                                <h3><i class="fas fa-robot"></i> 多Agent协同分析中</h3>
+                                <span class="animation-status" id="stockAnimationStatus">正在初始化...</span>
+                            </div>
+                            <div class="agent-animation-container">
+                                <div class="agent-flow stock-flow">
+                                    <div class="agent-node" id="stock-agent-analysts">
+                                        <div class="agent-avatar analysts"><i class="fas fa-users"></i></div>
+                                        <div class="agent-name">分析师团队</div>
+                                        <div class="agent-status"></div>
+                                    </div>
+                                    <div class="agent-arrow"><i class="fas fa-arrow-right"></i></div>
+                                    <div class="agent-node" id="stock-agent-researcher">
+                                        <div class="agent-avatar researcher"><i class="fas fa-balance-scale"></i></div>
+                                        <div class="agent-name">研究员</div>
+                                        <div class="agent-status"></div>
+                                    </div>
+                                    <div class="agent-arrow"><i class="fas fa-arrow-right"></i></div>
+                                    <div class="agent-node" id="stock-agent-trader">
+                                        <div class="agent-avatar trader"><i class="fas fa-exchange-alt"></i></div>
+                                        <div class="agent-name">交易员</div>
+                                        <div class="agent-status"></div>
+                                    </div>
+                                    <div class="agent-arrow"><i class="fas fa-arrow-right"></i></div>
+                                    <div class="agent-node" id="stock-agent-risk">
+                                        <div class="agent-avatar risk"><i class="fas fa-shield-alt"></i></div>
+                                        <div class="agent-name">风控官</div>
+                                        <div class="agent-status"></div>
+                                    </div>
+                                    <div class="agent-arrow"><i class="fas fa-arrow-right"></i></div>
+                                    <div class="agent-node" id="stock-agent-decision">
+                                        <div class="agent-avatar decision"><i class="fas fa-gavel"></i></div>
+                                        <div class="agent-name">最终决策</div>
+                                        <div class="agent-status"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 右侧结果卡片 -->
+                            <div class="analysis-result-card" id="stockResultCard" style="display: none;">
+                                <div class="result-card-header">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>交易分析</span>
+                                </div>
+                                <div class="result-card-body">
+                                    <div class="result-card-title">平安银行 (000001.SZ)</div>
+                                    <div class="result-card-meta">
+                                        <span class="result-card-date">2024-03-19</span>
+                                        <span class="result-card-price">¥10.85</span>
+                                    </div>
+                                    <div class="result-card-metrics">
+                                        <div class="result-metric">
+                                            <span class="metric-label">建议</span>
+                                            <span class="metric-value buy" id="stockCardDecision">买入</span>
+                                        </div>
+                                        <div class="result-metric">
+                                            <span class="metric-label">信心</span>
+                                            <span class="metric-value" id="stockCardConfidence">75%</span>
+                                        </div>
+                                    </div>
+                                    <div class="result-card-decision">
+                                        <span class="decision-badge buy">看涨</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 结果区域 -->
+                        <div id="stockResultSection" style="display: none;">
+                            <div class="card stock-decision-card">
+                                <div class="card-header">
+                                    <h3 class="card-title"><i class="fas fa-gavel"></i> 最终交易决策</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="stock-decision-content" id="stockDecisionContent">
+                                        <!-- Decision will be inserted here -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tabs -->
+                            <div class="tabs-container">
+                                <div class="tabs-nav">
+                                    <button type="button" class="tab-btn active" data-tab="stock-market">市场分析</button>
+                                    <button type="button" class="tab-btn" data-tab="stock-sentiment">情绪分析</button>
+                                    <button type="button" class="tab-btn" data-tab="stock-news">新闻</button>
+                                    <button type="button" class="tab-btn" data-tab="stock-fundamentals">基本面</button>
+                                    <button type="button" class="tab-btn" data-tab="stock-debate">辩论</button>
+                                    <button type="button" class="tab-btn" data-tab="stock-risk">风险</button>
+                                </div>
+
+                                <div class="tab-content active" id="tab-stock-market">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="report-content" id="marketReport"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-content" id="tab-stock-sentiment">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="report-content" id="sentimentReport"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-content" id="tab-stock-news">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="report-content" id="newsReport"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-content" id="tab-stock-fundamentals">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="report-content" id="fundamentalsReport"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-content" id="tab-stock-debate">
+                                    <div class="debate-container">
+                                        <div class="debate-side bull">
+                                            <h3><i class="fas fa-arrow-up"></i> 牛市观点</h3>
+                                            <div class="debate-content" id="bullContent"></div>
+                                        </div>
+                                        <div class="debate-side bear">
+                                            <h3><i class="fas fa-arrow-down"></i> 熊市观点</h3>
+                                            <div class="debate-content" id="bearContent"></div>
+                                        </div>
+                                    </div>
+                                    <div class="judge-decision">
+                                        <h3><i class="fas fa-gavel"></i> 裁判决策</h3>
+                                        <div id="stockJudgeDecision"></div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-content" id="tab-stock-risk">
+                                    <div class="risk-debate" id="riskDebate"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 历史记录页面 -->
+            <div class="page history-page" id="page-history">
+                <div class="history-header">
+                    <div class="page-breadcrumb">
+                        <a href="#" onclick="switchPage('home'); return false;">首页</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>历史记录</span>
+                    </div>
+                    <h1 class="page-title">分析历史记录</h1>
+                    <p class="page-subtitle">查看所有分析结果，支持搜索和筛选</p>
+
+                    <div class="history-stats" id="historyStats">
+                        <div class="history-stat-item">
+                            <div class="history-stat-icon total">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="history-stat-text">
+                                <span class="history-stat-number" id="totalCount">0</span>
+                                <span class="history-stat-label">总分析数</span>
+                            </div>
+                        </div>
+                        <div class="history-stat-item">
+                            <div class="history-stat-icon approved">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="history-stat-text">
+                                <span class="history-stat-number" id="approvedCount">0</span>
+                                <span class="history-stat-label">已准入</span>
+                            </div>
+                        </div>
+                        <div class="history-stat-item">
+                            <div class="history-stat-icon rejected">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="history-stat-text">
+                                <span class="history-stat-number" id="rejectedCount">0</span>
+                                <span class="history-stat-label">已拒绝</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-toolbar">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="搜索企业名称、股票代码..." id="searchInput" oninput="filterHistory()">
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="switchPage('credit')">
+                            <i class="fas fa-plus"></i>
+                            新建分析
+                        </button>
+                    </div>
+                </div>
+
+                <div class="history-list" id="historyList"></div>
+            </div>
+
+            <!-- 研究资讯页面 -->
+            <div class="page research-page" id="page-research">
+                <div class="research-header">
+                    <div class="page-breadcrumb">
+                        <a href="#" onclick="switchPage('home'); return false;">首页</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>研究资讯</span>
+                    </div>
+                    <h1 class="page-title">信贷研究资讯</h1>
+                    <p class="page-subtitle">金融信贷行业最新动态与深度研究</p>
+                </div>
+
+                <div class="research-container">
+                    <!-- 搜索栏 -->
+                    <div class="research-search">
+                        <div class="research-search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="researchSearchInput" placeholder="搜索资讯标题、关键词..." oninput="searchResearch()">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="searchResearch()">
+                                <i class="fas fa-search"></i>
+                                搜索
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 分类标签 -->
+                    <div class="research-tabs">
+                        <button type="button" class="research-tab active" data-category="all">全部资讯</button>
+                        <button type="button" class="research-tab" data-category="policy">政策解读</button>
+                        <button type="button" class="research-tab" data-category="market">市场分析</button>
+                        <button type="button" class="research-tab" data-category="risk">风险研究</button>
+                        <button type="button" class="research-tab" data-category="case">案例分析</button>
+                    </div>
+
+                    <!-- 文章列表 -->
+                    <div class="research-list" id="researchList"></div>
+
+                    <!-- 加载更多 -->
+                    <div class="load-more-container">
+                        <button type="button" class="btn btn-secondary" id="loadMoreBtn" onclick="loadMoreResearch()">
+                            <i class="fas fa-angle-down"></i>
+                            加载更多
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 知识图谱页面 -->
+            <div class="page graph-page" id="page-graph">
+                <div class="graph-header">
+                    <div class="page-breadcrumb">
+                        <a href="#" onclick="switchPage('home'); return false;">首页</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>知识图谱</span>
+                    </div>
+                    <h1 class="page-title">企业关系知识图谱</h1>
+                    <p class="page-subtitle">可视化展示企业关联关系、股权结构、供应链网络</p>
+                </div>
+
+                <div class="graph-container">
+                    <!-- 左侧控制面板 -->
+                    <div class="graph-sidebar">
+                        <div class="graph-panel">
+                            <div class="panel-header">
+                                <i class="fas fa-search"></i>
+                                <span>企业搜索</span>
+                            </div>
+                            <div class="panel-body">
+                                <div class="search-input-group">
+                                    <input type="text" id="graphSearchInput" placeholder="输入企业名称..." onkeypress="handleGraphSearchKeypress(event)">
+                                    <button type="button" class="btn btn-primary btn-sm" onclick="searchGraphNode()">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="graph-panel">
+                            <div class="panel-header">
+                                <i class="fas fa-layer-group"></i>
+                                <span>层级筛选</span>
+                            </div>
+                            <div class="panel-body">
+                                <div class="depth-selector">
+                                    <label class="depth-label">展开层数：</label>
+                                    <div class="depth-buttons">
+                                        <button type="button" class="depth-btn active" data-depth="1" onclick="setDepth(1)">1层</button>
+                                        <button type="button" class="depth-btn" data-depth="2" onclick="setDepth(2)">2层</button>
+                                        <button type="button" class="depth-btn" data-depth="3" onclick="setDepth(3)">3层</button>
+                                        <button type="button" class="depth-btn" data-depth="4" onclick="setDepth(4)">4层</button>
+                                        <button type="button" class="depth-btn" data-depth="5" onclick="setDepth(5)">5层</button>
+                                    </div>
+                                    <p class="depth-hint">选择搜索时展开的关系层数</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="graph-panel">
+                            <div class="panel-header">
+                                <i class="fas fa-info-circle"></i>
+                                <span>节点信息</span>
+                            </div>
+                            <div class="panel-body" id="nodeInfoPanel">
+                                <div class="node-info-empty">
+                                    <i class="fas fa-mouse-pointer"></i>
+                                    <p>点击节点查看详情</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 图谱画布 -->
+                    <div class="graph-canvas-container">
+                        <div class="graph-stats">
+                            <div class="graph-stat">
+                                <span>节点数：</span>
+                                <span class="graph-stat-value" id="nodeCount">0</span>
+                            </div>
+                            <div class="graph-stat">
+                                <span>关系数：</span>
+                                <span class="graph-stat-value" id="linkCount">0</span>
+                            </div>
+                        </div>
+                        <div class="graph-toolbar">
+                            <button type="button" class="toolbar-btn" onclick="zoomIn()" title="放大">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button type="button" class="toolbar-btn" onclick="zoomOut()" title="缩小">
+                                <i class="fas fa-search-minus"></i>
+                            </button>
+                            <button type="button" class="toolbar-btn" onclick="resetGraph()" title="重置">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                        <div class="graph-canvas" id="graphCanvas"></div>
+                        <div class="graph-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot enterprise"></span>
+                                <span>上市公司</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot supplier"></span>
+                                <span>供应商</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot customer"></span>
+                                <span>客户</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局智能助手切换按钮 -->
+    <button type="button" class="global-chat-toggle" id="globalChatToggle" onclick="toggleGlobalChat()">
+        <i class="fas fa-robot"></i>
+        <span class="badge" id="chatBadge">1</span>
+    </button>
+
+    <!-- 全局智能助手侧边栏 -->
+    <div class="global-chat-sidebar" id="globalChatSidebar">
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i class="fas fa-robot"></i>
+                    <span>智能金融助手</span>
+                </div>
+                <div class="chat-header-actions">
+                    <button type="button" class="chat-clear" onclick="clearChat()" title="清空对话">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button type="button" class="chat-close-btn" onclick="toggleGlobalChat()" title="关闭">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message assistant">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>您好！我是智能金融助手，可以为您解答信贷分析、股票分析、风险管理等方面的问题。请问有什么可以帮助您的？</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <div class="chat-input-wrapper">
+                    <input type="text" id="chatInput" placeholder="输入您的问题..." onkeypress="handleChatKeypress(event)">
+                    <button type="button" class="chat-send" onclick="sendChatMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="chat-suggestions">
+                    <button type="button" class="suggestion-btn" onclick="sendSuggestion('什么是PD和LGD？')">什么是PD和LGD？</button>
+                    <button type="button" class="suggestion-btn" onclick="sendSuggestion('如何评估企业信用风险？')">如何评估信用风险？</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 详情模态框 -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-alt"></i> 分析报告详情</h2>
+                <button type="button" class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
